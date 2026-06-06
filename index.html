@@ -18,7 +18,7 @@
     /* NAV */
     .nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0 20px;border-bottom:1px solid var(--border);margin-bottom:40px}
     .nav-brand{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;letter-spacing:-0.3px;color:var(--primary)}
-    .nav-links{display:flex;gap:6px;align-items:center}
+    .nav-links{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
     .nav-btn{background:none;border:none;padding:6px 12px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--muted);cursor:pointer;border-radius:6px;transition:all 0.2s}
     .nav-btn:hover,.nav-btn.active{background:var(--primary);color:#fff}
     .admin-btn{background:var(--accent);color:#fff;padding:6px 14px;border:none;border-radius:6px;font-size:12px;cursor:pointer;font-weight:500}
@@ -56,7 +56,6 @@
     .projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:40px}
     .proj-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;position:relative}
     .proj-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.08)}
-    .proj-card.admin-mode:hover::after{content:'✎ Edit';position:absolute;top:10px;right:10px;background:var(--accent);color:#fff;padding:4px 8px;border-radius:4px;font-size:11px}
     .proj-thumb{height:140px;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative;overflow:hidden}
     .proj-thumb-label{position:absolute;bottom:0;left:0;right:0;padding:10px 14px;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px)}
     .proj-thumb-name{color:#fff;font-family:'Playfair Display',serif;font-size:16px;font-weight:700}
@@ -64,11 +63,9 @@
     .proj-body{padding:14px 16px}
     .proj-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
     .proj-tag{font-size:11px;padding:3px 8px;border-radius:20px;background:#f0ede8;color:var(--muted);font-weight:500}
-    .proj-tag.red{background:#fff0f0;color:#cc3333}
-    .proj-tag.orange{background:#fff3e6;color:#b85c00}
-    .proj-tag.dark{background:#f0f0f5;color:#333}
-    .proj-tag.blue{background:#e6f0ff;color:#1a3a7e}
     .proj-desc{font-size:13px;color:var(--muted);line-height:1.6}
+    .delete-btn{background:#e74c3c;color:#fff;border:none;padding:6px 10px;border-radius:4px;cursor:pointer;margin-top:10px;font-size:11px;display:none}
+    .admin-mode .delete-btn{display:block}
 
     /* EXPERIENCE */
     .exp-list{display:flex;flex-direction:column;gap:0}
@@ -106,49 +103,6 @@
     .admin-btn-save:hover{opacity:0.85}
     .admin-btn-cancel{background:var(--border);color:var(--primary)}
     .admin-btn-cancel:hover{background:#e2ddd6}
-    .admin-list{max-height:300px;overflow-y:auto}
-    .admin-list-item{padding:10px;border:1px solid var(--border);border-radius:6px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
-    .admin-list-item button{background:none;border:none;color:#e74c3c;cursor:pointer;font-size:14px}
-    .admin-list-item button:hover{color:#c0392b}
-
-    /* BACKUP */
-    .backup-section{position:fixed;bottom:20px;right:20px;display:flex;gap:10px;z-index:999}
-    .backup-btn{background:var(--accent);color:#fff;border:none;padding:8px 14px;border-radius:6px;font-size:12px;cursor:pointer;font-weight:500}
-    .backup-btn:hover{opacity:0.85}
-    .backup-btn.danger{background:#e74c3c}
-
-    /* PROJECT DETAIL PAGE */
-    .proj-detail-header{margin-bottom:30px}
-    .back-btn{background:none;border:none;font-size:13px;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;padding:0;margin-bottom:20px;display:flex;align-items:center;gap:6px}
-    .back-btn:hover{color:var(--primary)}
-    .detail-brand-bar{height:6px;border-radius:3px;margin-bottom:24px}
-    .detail-title{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--primary);margin-bottom:8px}
-    .detail-subtitle{font-size:16px;color:var(--muted);margin-bottom:20px}
-    .detail-meta{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:30px;padding-bottom:20px;border-bottom:1px solid var(--border)}
-    .detail-meta-item{font-size:13px;color:var(--muted)}
-    .detail-meta-item strong{color:var(--primary);font-weight:500;display:block;margin-bottom:2px}
-    .detail-sections{display:flex;flex-direction:column;gap:24px}
-    .detail-section{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
-    .detail-section-title{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);margin-bottom:12px}
-    .detail-section p,.detail-section ul{font-size:14px;color:var(--muted);line-height:1.7}
-    .detail-section ul{padding-left:16px}
-    .detail-section ul li{margin-bottom:6px}
-    .campaign-idea{background:#f8f6f1;border-radius:8px;padding:14px 16px;margin-bottom:10px}
-    .campaign-idea-title{font-size:13px;font-weight:500;color:var(--primary);margin-bottom:6px}
-    .campaign-idea-desc{font-size:13px;color:var(--muted);line-height:1.6}
-
-    /* ABOUT PAGE */
-    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:30px}
-    .about-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
-    .about-card-title{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:12px}
-    .about-card p{font-size:14px;color:var(--muted);line-height:1.7}
-
-    /* CONTACT */
-    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-    .contact-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;align-items:center;gap:14px}
-    .contact-icon{width:40px;height:40px;border-radius:10px;background:#f0ede8;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
-    .contact-label{font-size:12px;color:var(--muted)}
-    .contact-value{font-size:14px;color:var(--primary);font-weight:500}
 
     .notification{position:fixed;top:20px;right:20px;background:var(--primary);color:#fff;padding:12px 16px;border-radius:6px;font-size:13px;z-index:10000;animation:slideIn 0.3s}
     @keyframes slideIn{from{transform:translateX(400px);opacity:0}to{transform:translateX(0);opacity:1}}
@@ -158,10 +112,7 @@
       .stats-row{grid-template-columns:repeat(2,1fr)}
       .projects-grid{grid-template-columns:1fr}
       .skills-grid{grid-template-columns:1fr}
-      .about-grid{grid-template-columns:1fr}
-      .contact-grid{grid-template-columns:1fr}
       .admin-panel{width:100%;max-width:350px}
-      .backup-section{flex-direction:column}
     }
   </style>
 </head>
@@ -347,15 +298,23 @@
   </div>
 </div>
 
-<!-- BACKUP BUTTONS -->
-<div class="backup-section" id="backup-buttons" style="display:none">
-  <button class="backup-btn" onclick="downloadBackup()">💾 Backup</button>
-  <button class="backup-btn danger" onclick="showRestoreOption()">↩️ Restore</button>
-  <input type="file" id="hidden-restore" style="display:none" accept=".json" onchange="restoreBackup()">
-</div>
+<style>
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:30px}
+.about-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.about-card-title{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:12px}
+.about-card p{font-size:14px;color:var(--muted);line-height:1.7}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.contact-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;align-items:center;gap:14px}
+.contact-icon{width:40px;height:40px;border-radius:10px;background:#f0ede8;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.contact-label{font-size:12px;color:var(--muted)}
+.contact-value{font-size:14px;color:var(--primary);font-weight:500}
+@media(max-width:768px){
+  .about-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+}
+</style>
 
 <script>
-let prevPage = 'home';
 let adminMode = false;
 let currentData = {
   projects: [
@@ -365,6 +324,14 @@ let currentData = {
     {id:4,name:'AI & Smart Business',subtitle:'Academic Research Project',desc:'Market intelligence research on AI-driven business tools',tags:['Research','AI Strategy'],color:'linear-gradient(135deg,#1a3a6e,#2d5fb5)'}
   ],
   courses: [],
+  experience: [
+    {role:'Customer Relationship Manager',company:'Confidential — Marketing Operations, Giza',date:'Sep 2023 – Feb 2025',bullets:['Monitored client interaction data weekly, delivering trend insights directly applicable to campaign performance monitoring','Managed concurrent workflows across multiple client accounts with structured records and KPI tracking','Coordinated with internal teams and third-party vendors across deliverables and deadlines','Promoted within 12 months based on consistent output quality in a high-volume environment']},
+    {role:'Sales and Marketing Supervisor',company:'Mining City, Cairo',date:'Nov 2019 – Dec 2020',bullets:['Planned and executed BTL promotional campaigns for investment products, managing full delivery from strategy through activation','Led a team of 10, setting performance targets and tracking KPIs','Conducted competitive market analysis to identify positioning opportunities','Produced regular performance reports for senior-level decision-making']},
+    {role:'Marketing Intern',company:'Elsewedy Trading Enterprises, Cairo',date:'Jun 2023 – Jul 2023',bullets:['Supported planning and deployment of paid advertising campaigns across digital channels','Conducted competitive intelligence research to identify market opportunities','Contributed customer acquisition ideas adopted into the team\'s promotional strategy']},
+    {role:'Business Development Intern',company:'Scientific and Trading, Cairo',date:'Feb 2023 – Mar 2023',bullets:['Conducted market research and competitor benchmarking to support brand positioning','Assisted in preparing marketing and sales presentations for external partners','Supported lead generation with a structured, data-driven approach']},
+    {role:'Operations Intern',company:'Xerox IBSX, Cairo',date:'May 2022 – Jun 2022',bullets:['Coordinated internal meetings, communications, and cross-departmental workflows','Maintained organized documentation contributing to measurable improvements in operational efficiency']}
+  ],
+  education: [{role:'Dual Degree — Marketing & International Business',company:'University of Greenwich / MSA University',date:'2019 – 2024 · Giza, Egypt',bullets:['Brand Management, Marketing Strategy, Consumer Behavior, Market Research','Digital Marketing, Financial Management, International Business']}],
   skills: [
     {title:'Marketing & Campaigns',items:['Campaign Planning','BTL Execution','Meta Ads Manager','Content Strategy','Brand Management','Performance Reporting']},
     {title:'Business Development',items:['Market Research','Competitor Analysis','Lead Generation','Sales Presentations','Stakeholder Comms']},
@@ -376,7 +343,8 @@ let currentData = {
 function toggleAdmin(){
   adminMode = !adminMode;
   document.getElementById('admin-panel').classList.toggle('open');
-  document.querySelectorAll('.proj-card').forEach(card => card.classList.toggle('admin-mode', adminMode));
+  document.querySelector('.port').classList.toggle('admin-mode', adminMode);
+  renderAll();
 }
 
 function showNotification(msg){
@@ -406,7 +374,7 @@ function addProject(){
   });
   
   clearProjectForm();
-  renderProjects();
+  renderAll();
   showNotification('✅ Project added!');
   saveData();
 }
@@ -424,7 +392,7 @@ function addCourse(){
   document.getElementById('course-provider').value = '';
   document.getElementById('course-date').value = '';
   
-  renderCourses();
+  renderAll();
   showNotification('✅ Course added!');
   saveData();
 }
@@ -449,11 +417,11 @@ function renderProjects(){
   const featured = document.getElementById('featured-projects');
   const all = document.getElementById('all-projects');
   
-  featured.innerHTML = currentData.projects.slice(0,2).map(p => projectCard(p,true)).join('');
-  all.innerHTML = currentData.projects.map(p => projectCard(p,adminMode)).join('');
+  featured.innerHTML = currentData.projects.slice(0,2).map(p => projectCard(p)).join('');
+  all.innerHTML = currentData.projects.map(p => projectCard(p)).join('');
 }
 
-function projectCard(p,showEdit){
+function projectCard(p){
   return `<div class="proj-card ${adminMode?'admin-mode':''}">
     <div class="proj-thumb" style="background:${p.color}">
       <div class="proj-thumb-label">
@@ -464,7 +432,7 @@ function projectCard(p,showEdit){
     <div class="proj-body">
       <div class="proj-tags">${p.tags.map(t => `<span class="proj-tag">${t}</span>`).join('')}</div>
       <p class="proj-desc">${p.desc}</p>
-      ${showEdit ? `<button onclick="deleteProject(${p.id})" style="background:#e74c3c;color:#fff;border:none;padding:6px 10px;border-radius:4px;cursor:pointer;margin-top:10px;font-size:11px">🗑 Delete</button>` : ''}
+      <button class="delete-btn" onclick="deleteProject(${p.id})">🗑 Delete</button>
     </div>
   </div>`;
 }
@@ -472,16 +440,46 @@ function projectCard(p,showEdit){
 function deleteProject(id){
   if(confirm('Delete this project?')){
     currentData.projects = currentData.projects.filter(p => p.id !== id);
-    renderProjects();
+    renderAll();
     showNotification('✅ Project deleted');
     saveData();
   }
 }
 
+function renderExperience(){
+  const section = document.getElementById('experience-section');
+  section.innerHTML = currentData.experience.map(exp => `
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div>
+        <div class="exp-role">${exp.role}</div>
+        <div class="exp-company">${exp.company}</div>
+        <div class="exp-date">${exp.date}</div>
+        <ul class="exp-bullets">${exp.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderEducation(){
+  const section = document.getElementById('education-section');
+  section.innerHTML = currentData.education.map(edu => `
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div>
+        <div class="exp-role">${edu.role}</div>
+        <div class="exp-company">${edu.company}</div>
+        <div class="exp-date">${edu.date}</div>
+        <ul class="exp-bullets">${edu.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+      </div>
+    </div>
+  `).join('');
+}
+
 function renderCourses(){
   const section = document.getElementById('courses-section');
   if(currentData.courses.length === 0) {
-    section.innerHTML = '<p style="color:var(--muted)">No courses added yet</p>';
+    section.innerHTML = '<p style="color:var(--muted);padding:20px 0">No courses added yet</p>';
     return;
   }
   section.innerHTML = currentData.courses.map(c => `
@@ -491,7 +489,7 @@ function renderCourses(){
         <div class="exp-role">${c.name}</div>
         <div class="exp-company">${c.provider}</div>
         <div class="exp-date">${c.date}</div>
-        ${adminMode ? `<button onclick="deleteCourse(${c.id})" style="background:#e74c3c;color:#fff;border:none;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:11px">Delete</button>` : ''}
+        <button class="delete-btn" onclick="deleteCourse(${c.id})" style="display:${adminMode?'block':'none'}">Delete</button>
       </div>
     </div>
   `).join('');
@@ -500,7 +498,7 @@ function renderCourses(){
 function deleteCourse(id){
   if(confirm('Delete this course?')){
     currentData.courses = currentData.courses.filter(c => c.id !== id);
-    renderCourses();
+    renderAll();
     showNotification('✅ Course deleted');
     saveData();
   }
@@ -516,6 +514,14 @@ function renderSkills(){
   `).join('');
 }
 
+function renderAll(){
+  renderProjects();
+  renderExperience();
+  renderEducation();
+  renderCourses();
+  renderSkills();
+}
+
 function saveData(){
   localStorage.setItem('portfolioData', JSON.stringify(currentData));
 }
@@ -523,9 +529,7 @@ function saveData(){
 function loadData(){
   const saved = localStorage.getItem('portfolioData');
   if(saved) currentData = JSON.parse(saved);
-  renderProjects();
-  renderCourses();
-  renderSkills();
+  renderAll();
 }
 
 function downloadBackup(){
@@ -537,10 +541,6 @@ function downloadBackup(){
   a.download = `portfolio-backup-${new Date().toISOString().split('T')[0]}.json`;
   a.click();
   showNotification('💾 Backup downloaded!');
-}
-
-function showRestoreOption(){
-  document.getElementById('restore-file').click();
 }
 
 function restoreBackup(){
