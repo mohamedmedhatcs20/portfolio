@@ -193,11 +193,6 @@
     <div id="experience-section" class="exp-list"></div>
 
     <div class="section-head" style="margin-top:40px">
-      <span class="section-title">Courses & Certifications</span>
-    </div>
-    <div id="courses-section" class="exp-list"></div>
-
-    <div class="section-head" style="margin-top:40px">
       <span class="section-title">Education</span>
     </div>
     <div id="education-section" class="exp-list"></div>
@@ -281,16 +276,6 @@
   </div>
 
   <div class="admin-section">
-    <div class="admin-section-title">Add Course</div>
-    <input class="admin-input" id="course-name" placeholder="Course name">
-    <input class="admin-input" id="course-provider" placeholder="Provider">
-    <input class="admin-input" id="course-date" placeholder="Date completed">
-    <div class="admin-btn-group">
-      <button class="admin-btn-save" onclick="addCourse()">Add Course</button>
-    </div>
-  </div>
-
-  <div class="admin-section">
     <div class="admin-section-title">Backup & Restore</div>
     <button class="admin-btn-save" onclick="downloadBackup()" style="width:100%;margin-bottom:8px">💾 Download Backup</button>
     <button class="admin-btn-cancel" onclick="document.getElementById('restore-file').click()" style="width:100%">📥 Restore from Backup</button>
@@ -323,7 +308,6 @@ let currentData = {
     {id:3,name:'Pablo & Abdo',subtitle:'Brand Strategy & Content Campaigns',desc:'GTA-themed fusion brand with activation campaigns',tags:['Brand Identity','Storytelling','UGC'],color:'linear-gradient(135deg,#0a0a0a,#2d2d2d)'},
     {id:4,name:'AI & Smart Business',subtitle:'Academic Research Project',desc:'Market intelligence research on AI-driven business tools',tags:['Research','AI Strategy'],color:'linear-gradient(135deg,#1a3a6e,#2d5fb5)'}
   ],
-  courses: [],
   experience: [
     {role:'Customer Relationship Manager',company:'Confidential — Marketing Operations, Giza',date:'Sep 2023 – Feb 2025',bullets:['Monitored client interaction data weekly, delivering trend insights directly applicable to campaign performance monitoring','Managed concurrent workflows across multiple client accounts with structured records and KPI tracking','Coordinated with internal teams and third-party vendors across deliverables and deadlines','Promoted within 12 months based on consistent output quality in a high-volume environment']},
     {role:'Sales and Marketing Supervisor',company:'Mining City, Cairo',date:'Nov 2019 – Dec 2020',bullets:['Planned and executed BTL promotional campaigns for investment products, managing full delivery from strategy through activation','Led a team of 10, setting performance targets and tracking KPIs','Conducted competitive market analysis to identify positioning opportunities','Produced regular performance reports for senior-level decision-making']},
@@ -376,24 +360,6 @@ function addProject(){
   clearProjectForm();
   renderAll();
   showNotification('✅ Project added!');
-  saveData();
-}
-
-function addCourse(){
-  const name = document.getElementById('course-name').value;
-  const provider = document.getElementById('course-provider').value;
-  const date = document.getElementById('course-date').value;
-  
-  if(!name) {showNotification('Please enter course name');return;}
-  
-  currentData.courses.push({id:Date.now(),name,provider,date});
-  
-  document.getElementById('course-name').value = '';
-  document.getElementById('course-provider').value = '';
-  document.getElementById('course-date').value = '';
-  
-  renderAll();
-  showNotification('✅ Course added!');
   saveData();
 }
 
@@ -476,34 +442,6 @@ function renderEducation(){
   `).join('');
 }
 
-function renderCourses(){
-  const section = document.getElementById('courses-section');
-  if(currentData.courses.length === 0) {
-    section.innerHTML = '<p style="color:var(--muted);padding:20px 0">No courses added yet</p>';
-    return;
-  }
-  section.innerHTML = currentData.courses.map(c => `
-    <div class="exp-item">
-      <div class="exp-dot"></div>
-      <div>
-        <div class="exp-role">${c.name}</div>
-        <div class="exp-company">${c.provider}</div>
-        <div class="exp-date">${c.date}</div>
-        <button class="delete-btn" onclick="deleteCourse(${c.id})" style="display:${adminMode?'block':'none'}">Delete</button>
-      </div>
-    </div>
-  `).join('');
-}
-
-function deleteCourse(id){
-  if(confirm('Delete this course?')){
-    currentData.courses = currentData.courses.filter(c => c.id !== id);
-    renderAll();
-    showNotification('✅ Course deleted');
-    saveData();
-  }
-}
-
 function renderSkills(){
   const section = document.getElementById('skills-section');
   section.innerHTML = currentData.skills.map(g => `
@@ -518,7 +456,6 @@ function renderAll(){
   renderProjects();
   renderExperience();
   renderEducation();
-  renderCourses();
   renderSkills();
 }
 
