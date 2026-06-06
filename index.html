@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohamed Medhat - Marketing & Growth</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500&display=swap');
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --primary:#1a1a2e;--accent:#c8963e;--accent2:#e8b85a;
+      --bg:#f8f6f1;--surface:#ffffff;--muted:#6b6560;
+      --border:#e2ddd6;--text:#1a1a1e;
+    }
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    .port{max-width:900px;margin:0 auto;padding:0 20px 80px}
+
+    /* NAV */
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0 20px;border-bottom:1px solid var(--border);margin-bottom:40px}
+    .nav-brand{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;letter-spacing:-0.3px;color:var(--primary)}
+    .nav-links{display:flex;gap:6px}
+    .nav-btn{background:none;border:none;padding:6px 12px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--muted);cursor:pointer;border-radius:6px;transition:all 0.2s}
+    .nav-btn:hover,.nav-btn.active{background:var(--primary);color:#fff}
+
+    /* PAGES */
+    .page{display:none}.page.active{display:block}
+
+    /* HERO */
+    .hero{padding:20px 0 50px}
+    .hero-top{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start;margin-bottom:40px}
+    .hero-tag{display:inline-block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:14px}
+    .hero-name{font-family:'Playfair Display',serif;font-size:52px;font-weight:700;line-height:1.05;color:var(--primary);margin-bottom:16px}
+    .hero-name span{color:var(--accent)}
+    .hero-desc{font-size:15px;line-height:1.7;color:var(--muted);max-width:480px;margin-bottom:24px}
+    .hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+    .btn-primary{background:var(--primary);color:#fff;border:none;padding:10px 22px;border-radius:8px;font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;font-weight:500;transition:opacity 0.2s}
+    .btn-primary:hover{opacity:0.85}
+    .btn-secondary{background:none;border:1.5px solid var(--border);color:var(--primary);padding:10px 22px;border-radius:8px;font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;font-weight:500;transition:all 0.2s}
+    .btn-secondary:hover{border-color:var(--primary)}
+    .hero-avatar{width:160px;height:160px;border-radius:16px;background:linear-gradient(135deg,#c8963e22,#1a1a2e22);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .avatar-initials{font-family:'Playfair Display',serif;font-size:52px;font-weight:700;color:var(--accent)}
+
+    /* STATS */
+    .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:40px}
+    .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+    .stat-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--primary);margin-bottom:2px}
+    .stat-label{font-size:12px;color:var(--muted)}
+
+    /* SECTION TITLES */
+    .section-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+    .section-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--primary)}
+    .section-link{font-size:13px;color:var(--accent);cursor:pointer;background:none;border:none;font-family:'DM Sans',sans-serif}
+    .section-link:hover{text-decoration:underline}
+
+    /* PROJECT CARDS */
+    .projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:40px}
+    .proj-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s}
+    .proj-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.08)}
+    .proj-thumb{height:140px;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative;overflow:hidden}
+    .proj-thumb-pizza{background:linear-gradient(135deg,#cc0000,#ff4444)}
+    .proj-thumb-maine{background:linear-gradient(135deg,#bf4a00,#e86e1e)}
+    .proj-thumb-pablo{background:linear-gradient(135deg,#0a0a0a,#2d2d2d)}
+    .proj-thumb-ai{background:linear-gradient(135deg,#1a3a6e,#2d5fb5)}
+    .proj-thumb-label{position:absolute;bottom:0;left:0;right:0;padding:10px 14px;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px)}
+    .proj-thumb-name{color:#fff;font-family:'Playfair Display',serif;font-size:16px;font-weight:700}
+    .proj-thumb-sub{color:rgba(255,255,255,0.7);font-size:11px}
+    .proj-body{padding:14px 16px}
+    .proj-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+    .proj-tag{font-size:11px;padding:3px 8px;border-radius:20px;background:#f0ede8;color:var(--muted);font-weight:500}
+    .proj-tag.red{background:#fff0f0;color:#cc3333}
+    .proj-tag.orange{background:#fff3e6;color:#b85c00}
+    .proj-tag.dark{background:#f0f0f5;color:#333}
+    .proj-tag.blue{background:#e6f0ff;color:#1a3a7e}
+    .proj-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+    /* EXPERIENCE */
+    .exp-list{display:flex;flex-direction:column;gap:0}
+    .exp-item{padding:20px 0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+    .exp-item:last-child{border-bottom:none}
+    .exp-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);margin-top:5px;flex-shrink:0}
+    .exp-role{font-weight:500;font-size:15px;color:var(--primary);margin-bottom:2px}
+    .exp-company{font-size:13px;color:var(--accent);margin-bottom:4px}
+    .exp-date{font-size:12px;color:var(--muted);margin-bottom:8px}
+    .exp-bullets{list-style:none;padding:0}
+    .exp-bullets li{font-size:13px;color:var(--muted);line-height:1.6;padding-left:14px;position:relative;margin-bottom:4px}
+    .exp-bullets li::before{content:'—';position:absolute;left:0;color:var(--accent)}
+
+    /* SKILLS */
+    .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:40px}
+    .skill-group{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px}
+    .skill-group-title{font-size:13px;font-weight:500;color:var(--primary);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}
+    .skill-tags{display:flex;flex-wrap:wrap;gap:6px}
+    .skill-tag{font-size:12px;padding:4px 10px;border-radius:20px;border:1px solid var(--border);color:var(--primary);font-weight:400}
+
+    /* PROJECT DETAIL PAGE */
+    .proj-detail-header{margin-bottom:30px}
+    .back-btn{background:none;border:none;font-size:13px;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;padding:0;margin-bottom:20px;display:flex;align-items:center;gap:6px}
+    .back-btn:hover{color:var(--primary)}
+    .detail-brand-bar{height:6px;border-radius:3px;margin-bottom:24px}
+    .detail-title{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--primary);margin-bottom:8px}
+    .detail-subtitle{font-size:16px;color:var(--muted);margin-bottom:20px}
+    .detail-meta{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:30px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+    .detail-meta-item{font-size:13px;color:var(--muted)}
+    .detail-meta-item strong{color:var(--primary);font-weight:500;display:block;margin-bottom:2px}
+    .detail-sections{display:flex;flex-direction:column;gap:24px}
+    .detail-section{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+    .detail-section-title{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);margin-bottom:12px}
+    .detail-section p,.detail-section ul{font-size:14px;color:var(--muted);line-height:1.7}
+    .detail-section ul{padding-left:16px}
+    .detail-section ul li{margin-bottom:6px}
+    .campaign-idea{background:#f8f6f1;border-radius:8px;padding:14px 16px;margin-bottom:10px}
+    .campaign-idea-title{font-size:13px;font-weight:500;color:var(--primary);margin-bottom:6px}
+    .campaign-idea-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+    /* ABOUT PAGE */
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:30px}
+    .about-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+    .about-card-title{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:12px}
+    .about-card p{font-size:14px;color:var(--muted);line-height:1.7}
+
+    /* CONTACT */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .contact-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;align-items:center;gap:14px}
+    .contact-icon{width:40px;height:40px;border-radius:10px;background:#f0ede8;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+    .contact-label{font-size:12px;color:var(--muted)}
+    .contact-value{font-size:14px;color:var(--primary);font-weight:500}
+
+    @media(max-width:768px){
+      .hero-top{grid-template-columns:1fr}
+      .stats-row{grid-template-columns:repeat(2,1fr)}
+      .projects-grid{grid-template-columns:1fr}
+      .skills-grid{grid-template-columns:1fr}
+      .about-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+<div class="port">
+  <nav class="nav">
+    <div class="nav-brand">Mohamed Medhat</div>
+    <div class="nav-links">
+      <button class="nav-btn active" onclick="showPage('home')">Home</button>
+      <button class="nav-btn" onclick="showPage('projects')">Projects</button>
+      <button class="nav-btn" onclick="showPage('experience')">Experience</button>
+      <button class="nav-btn" onclick="showPage('about')">About</button>
+      <button class="nav-btn" onclick="showPage('contact')">Contact</button>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <div id="page-home" class="page active">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <span class="hero-tag">Marketing · Growth · Strategy</span>
+          <h1 class="hero-name">Mohamed<br><span>Medhat</span></h1>
+          <p class="hero-desc">Marketing & International Business graduate building brands, launching campaigns, and driving growth across Egypt's most competitive consumer markets.</p>
+          <div class="hero-cta">
+            <button class="btn-primary" onclick="showPage('projects')">View My Work</button>
+            <button class="btn-secondary" onclick="showPage('contact')">Get In Touch</button>
+          </div>
+        </div>
+        <div class="hero-avatar">
+          <span class="avatar-initials">MM</span>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Internships completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">5</div>
+          <div class="stat-label">Campaign concepts developed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Brand case studies</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Degrees (dual)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <span class="section-title">Featured Projects</span>
+      <button class="section-link" onclick="showPage('projects')">View all →</button>
+    </div>
+    <div class="projects-grid" style="margin-bottom:40px">
+      <div class="proj-card" onclick="showDetail('pizza')">
+        <div class="proj-thumb proj-thumb-pizza">
+          <div class="proj-thumb-label">
+            <div class="proj-thumb-name">Pizza Station</div>
+            <div class="proj-thumb-sub">Brand Analysis & Campaign Strategy</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-tags"><span class="proj-tag red">Campaign</span><span class="proj-tag">Analysis</span><span class="proj-tag">Meta Ads</span></div>
+          <p class="proj-desc">Full competitive audit + two original campaign concepts including a viral hidden-puzzle discount mechanic.</p>
+        </div>
+      </div>
+      <div class="proj-card" onclick="showDetail('maine')">
+        <div class="proj-thumb proj-thumb-maine">
+          <div class="proj-thumb-label">
+            <div class="proj-thumb-name">Maine Egypt</div>
+            <div class="proj-thumb-sub">Social Strategy & Campaign Design</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-tags"><span class="proj-tag orange">F&B</span><span class="proj-tag">Social Media</span><span class="proj-tag">Events</span></div>
+          <p class="proj-desc">Premium burger brand digital audit, competitor mapping, and a World Cup newspaper campaign concept.</p>
+        </div>
+      </div>
+      <div class="proj-card" onclick="showDetail('pablo')">
+        <div class="proj-thumb proj-thumb-pablo">
+          <div class="proj-thumb-label">
+            <div class="proj-thumb-name">Pablo & Abdo</div>
+            <div class="proj-thumb-sub">Brand Strategy & Content Campaigns</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-tags"><span class="proj-tag dark">Brand Identity</span><span class="proj-tag">Storytelling</span><span class="proj-tag">UGC</span></div>
+          <p class="proj-desc">GTA-themed Egyptian-American fusion brand. Identified missed opportunities and proposed 3 original activation campaigns.</p>
+        </div>
+      </div>
+      <div class="proj-card" onclick="showDetail('ai')">
+        <div class="proj-thumb proj-thumb-ai">
+          <div class="proj-thumb-label">
+            <div class="proj-thumb-name">AI & Smart Business</div>
+            <div class="proj-thumb-sub">Academic Research Project</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-tags"><span class="proj-tag blue">Research</span><span class="proj-tag">AI Strategy</span></div>
+          <p class="proj-desc">Competitive and market intelligence research across AI-driven business tools with implementation recommendations.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <span class="section-title">Skills</span>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Marketing & Campaigns</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Campaign Planning</span>
+          <span class="skill-tag">BTL Execution</span>
+          <span class="skill-tag">Meta Ads Manager</span>
+          <span class="skill-tag">Content Strategy</span>
+          <span class="skill-tag">Brand Management</span>
+          <span class="skill-tag">Performance Reporting</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Business Development</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Market Research</span>
+          <span class="skill-tag">Competitor Analysis</span>
+          <span class="skill-tag">Lead Generation</span>
+          <span class="skill-tag">Sales Presentations</span>
+          <span class="skill-tag">Stakeholder Comms</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Analytics & Reporting</div>
+        <div class="skill-tags">
+          <span class="skill-tag">KPI Tracking</span>
+          <span class="skill-tag">Data Analysis</span>
+          <span class="skill-tag">Trend Analysis</span>
+          <span class="skill-tag">Microsoft Excel</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Languages & Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Arabic (Native)</span>
+          <span class="skill-tag">English (C1)</span>
+          <span class="skill-tag">PowerPoint</span>
+          <span class="skill-tag">Word</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div id="page-projects" class="page">
+    <div class="section-head">
+      <span class="section-title">All Projects</span>
+    </div>
+    <div class="projects-grid">
+      <div class="proj-card" onclick="showDetail('pizza')">
+        <div class="proj-thumb proj-thumb-pizza">
+          <div class="proj-thumb-label">
+            <div class="proj-thumb-name">Pizza Station</div>
+            <div class="proj-thumb-sub">Brand Analysis & Campaign Strategy</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-tags"><span class="proj-tag red">Campaign</span><span class="proj-tag">Analysis</span><span class="proj-tag">Meta Ads</span></div>
+          <p class="proj-desc">Full competitive audit + two original campaign concepts including a viral hidden-puzzle discount mechanic and a BTS kitchen series.</p>
+        </div>
+      </div>
+      <div class="proj-card" onclick="showDetail('maine')">
+        <div class="proj-thumb proj-thumb-maine">
+          <div class="proj-thumb-label">
+            <div class="proj-thumb-name">Maine Egypt</div>
+            <div class="proj-thumb-sub">Social Strategy & Campaign Design</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-tags"><span class="proj-tag orange">F&B</span><span class="proj-tag">Social Media</span><span class="proj-tag">Events</span></div>
+          <p class="proj-desc">Premium burger brand digital audit, competitor mapping, content strategy breakdown, and an original World Cup newspaper campaign.</p>
+        </div>
+      </div>
+      <div class="proj-card" onclick="showDetail('pablo')">
+        <div class="proj-thumb proj-thumb-pablo">
+          <div class="proj-thumb-label">
+            <div class="proj-thumb-name">Pablo & Abdo</div>
+            <div class="proj-thumb-sub">Brand Strategy & Content Campaigns</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-tags"><span class="proj-tag dark">Brand Identity</span><span class="proj-tag">Storytelling</span><span class="proj-tag">UGC</span></div>
+          <p class="proj-desc">GTA-themed Egyptian-American fusion brand analysis. Identified missed opportunities and proposed cinematic origin story, UGC activations, and aggressive ad strategy.</p>
+        </div>
+      </div>
+      <div class="proj-card" onclick="showDetail('ai')">
+        <div class="proj-thumb proj-thumb-ai">
+          <div class="proj-thumb-label">
+            <div class="proj-thumb-name">AI & Smart Business</div>
+            <div class="proj-thumb-sub">Academic Research Project</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-tags"><span class="proj-tag blue">Research</span><span class="proj-tag">AI Strategy</span></div>
+          <p class="proj-desc">Market intelligence research on AI-driven business tool adoption, with strategic recommendations for brand operations.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div id="page-experience" class="page">
+    <div class="section-head">
+      <span class="section-title">Experience</span>
+    </div>
+    <div class="exp-list">
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div>
+          <div class="exp-role">Customer Relationship Manager</div>
+          <div class="exp-company">Confidential — Marketing Operations, Giza</div>
+          <div class="exp-date">Sep 2023 – Feb 2025</div>
+          <ul class="exp-bullets">
+            <li>Monitored client interaction data weekly, delivering trend insights directly applicable to campaign performance monitoring</li>
+            <li>Managed concurrent workflows across multiple client accounts with structured records and KPI tracking</li>
+            <li>Coordinated with internal teams and third-party vendors across deliverables and deadlines</li>
+            <li>Promoted within 12 months based on consistent output quality in a high-volume environment</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div>
+          <div class="exp-role">Sales and Marketing Supervisor</div>
+          <div class="exp-company">Mining City, Cairo</div>
+          <div class="exp-date">Nov 2019 – Dec 2020</div>
+          <ul class="exp-bullets">
+            <li>Planned and executed BTL promotional campaigns for investment products, managing full delivery from strategy through activation</li>
+            <li>Led a team of 10, setting performance targets and tracking KPIs</li>
+            <li>Conducted competitive market analysis to identify positioning opportunities</li>
+            <li>Produced regular performance reports for senior-level decision-making</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div>
+          <div class="exp-role">Marketing Intern</div>
+          <div class="exp-company">Elsewedy Trading Enterprises, Cairo</div>
+          <div class="exp-date">Jun 2023 – Jul 2023</div>
+          <ul class="exp-bullets">
+            <li>Supported planning and deployment of paid advertising campaigns across digital channels</li>
+            <li>Conducted competitive intelligence research to identify market opportunities</li>
+            <li>Contributed customer acquisition ideas adopted into the team's promotional strategy</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div>
+          <div class="exp-role">Business Development Intern</div>
+          <div class="exp-company">Scientific and Trading, Cairo</div>
+          <div class="exp-date">Feb 2023 – Mar 2023</div>
+          <ul class="exp-bullets">
+            <li>Conducted market research and competitor benchmarking to support brand positioning</li>
+            <li>Assisted in preparing marketing and sales presentations for external partners</li>
+            <li>Supported lead generation with a structured, data-driven approach</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div>
+          <div class="exp-role">Operations Intern</div>
+          <div class="exp-company">Xerox IBSX, Cairo</div>
+          <div class="exp-date">May 2022 – Jun 2022</div>
+          <ul class="exp-bullets">
+            <li>Coordinated internal meetings, communications, and cross-departmental workflows</li>
+            <li>Maintained organized documentation contributing to measurable improvements in operational efficiency</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:40px">
+      <span class="section-title">Education</span>
+    </div>
+    <div class="exp-list">
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div>
+          <div class="exp-role">Dual Degree — Marketing & International Business</div>
+          <div class="exp-company">University of Greenwich / MSA University</div>
+          <div class="exp-date">2019 – 2024 · Giza, Egypt</div>
+          <ul class="exp-bullets">
+            <li>Brand Management, Marketing Strategy, Consumer Behavior, Market Research</li>
+            <li>Digital Marketing, Financial Management, International Business</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="page-about" class="page">
+    <div class="section-head">
+      <span class="section-title">About Me</span>
+    </div>
+    <div class="about-grid" style="margin-bottom:24px">
+      <div class="about-card" style="grid-column:1/-1">
+        <div class="about-card-title">Summary</div>
+        <p>Marketing and Business Development graduate with experience in campaign execution, market research, client communications, and performance reporting. Proven ability to manage multiple workflows simultaneously, coordinate with vendors and stakeholders, and deliver analytical insights that support commercial decision-making. Focused on media buying and marketing strategy with a long-term goal of growing into a senior brand leadership role.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-title">Career Focus</div>
+        <p>Media Buying · Digital Marketing · Brand Management · Growth Marketing · Business Development · Campaign Management · Performance Marketing</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-title">Background</div>
+        <p>Giza, Egypt · MSA University / University of Greenwich graduate · Arabic native speaker · English C1 professional proficiency</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="page-contact" class="page">
+    <div class="section-head">
+      <span class="section-title">Get In Touch</span>
+    </div>
+    <div class="contact-grid" style="margin-bottom:30px">
+      <div class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">Mohamed.ahmed9009mm@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">01125353053</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">💼</div>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">linkedin.com/in/mohamed-ahmed-210b41394</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Giza, Egypt</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT DETAIL PAGES -->
+  <div id="page-detail-pizza" class="page">
+    <button class="back-btn" onclick="goBack()">← Back to Projects</button>
+    <div class="proj-detail-header">
+      <div class="detail-brand-bar" style="background:linear-gradient(90deg,#cc0000,#ff4444)"></div>
+      <h1 class="detail-title">Pizza Station</h1>
+      <p class="detail-subtitle">Brand Analysis & Campaign Strategy</p>
+      <div class="detail-meta">
+        <div class="detail-meta-item"><strong>Type</strong>Brand Audit + Campaign Concept</div>
+        <div class="detail-meta-item"><strong>Industry</strong>F&B / Fast Food</div>
+        <div class="detail-meta-item"><strong>Market</strong>Egypt (Cairo + Alexandria)</div>
+        <div class="detail-meta-item"><strong>Platforms</strong>Instagram, Facebook, TikTok, Meta Ads</div>
+      </div>
+    </div>
+    <div class="detail-sections">
+      <div class="detail-section">
+        <div class="detail-section-title">Brand Overview</div>
+        <p>Pizza Station is Egypt's first New York-style hand-tossed pizza-by-the-slice chain, founded in 2002 in Alexandria. With a mission to deliver authentic American pizza experiences and a vision to lead Egypt's pizza market through innovation, they operate via direct sales and delivery platforms including El Menu's. They target young adults, students, and quality-driven consumers seeking late-night and authentic shareable food experiences.</p>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">Digital Presence Audit</div>
+        <ul>
+          <li><strong>Facebook:</strong> 171K followers — primary platform, same content cross-posted to Instagram</li>
+          <li><strong>Instagram:</strong> 65K followers — active, posts every 2–4 days</li>
+          <li><strong>TikTok:</strong> Present but underutilized — major missed opportunity</li>
+          <li><strong>Content:</strong> Predominantly product shots and offers — low differentiation from competitors</li>
+          <li><strong>SEO:</strong> Strong — easily discoverable on Google search</li>
+          <li><strong>Website:</strong> User-friendly with clear order flow, branch selector, and delivery/dine-in options</li>
+        </ul>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">Key Challenges Identified</div>
+        <ul>
+          <li><strong>Visual differentiation:</strong> Red & white color palette shared with Roma Pizza, Pizza Hut — content looks identical in a feed scroll</li>
+          <li><strong>Quality control incidents:</strong> Multiple negative reviews about food hygiene and delivery attitude — reputation risk</li>
+          <li><strong>Low campaign engagement:</strong> Interactive campaigns like "العب و اكسب" received only 2K–7K views with minimal interaction</li>
+          <li><strong>No TikTok strategy:</strong> Platform exists but receives near-zero investment</li>
+        </ul>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">Campaign Concept 1 — "المستخبي طلع" (Hidden Pizza Challenge)</div>
+        <div class="campaign-idea">
+          <div class="campaign-idea-title">Mechanic</div>
+          <div class="campaign-idea-desc">A hidden-object puzzle video split-screen format: viewer watches someone solve levels. When they're about to reach Level 3, the brand reveals the challenge — find the hidden small pizza inside the large Pizza Station image. Solving it unlocks a 10% promo code that the user can share with friends for an additional 10% each, scaling up to 70% total discount. Users also get to name their own promo code.</div>
+        </div>
+        <div class="campaign-idea">
+          <div class="campaign-idea-title">Distribution</div>
+          <div class="campaign-idea-desc">Level 1 pinned on Instagram and Facebook. Subsequent levels delivered via automated DMs to engaged users. Meta Ads used to amplify reach and drive participation. Viral loop built into the mechanic via shareable promo codes.</div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">Campaign Concept 2 — "Ticket to Tummy" (BTS Kitchen Series)</div>
+        <div class="campaign-idea">
+          <div class="campaign-idea-title">Concept</div>
+          <div class="campaign-idea-desc">Inspired by UK restaurant Onda Pasta's "Ticket to Table" — 60-second videos showing the full order process from preparation to delivery. Differentiates Pizza Station through transparency and professionalism, humanizes the brand, and creates trust. Customer names can be featured in videos (with permission). Recipe ingredients listed in captions to encourage home engagement.</div>
+        </div>
+        <div class="campaign-idea">
+          <div class="campaign-idea-title">Platform Strategy</div>
+          <div class="campaign-idea-desc">Primary on Instagram and TikTok. Each video uses a high-quality finished pizza thumbnail. Pinned posts highlight active promotions. A "funny office-style" variant shows the kitchen team under pressure in a relatable, humorous format — separate from the clean professional version.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-detail-maine" class="page">
+    <button class="back-btn" onclick="goBack()">← Back to Projects</button>
+    <div class="proj-detail-header">
+      <div class="detail-brand-bar" style="background:linear-gradient(90deg,#bf4a00,#e86e1e)"></div>
+      <h1 class="detail-title">Maine Egypt</h1>
+      <p class="detail-subtitle">Social Strategy Audit & World Cup Campaign Design</p>
+      <div class="detail-meta">
+        <div class="detail-meta-item"><strong>Type</strong>Brand Audit + Campaign Concept</div>
+        <div class="detail-meta-item"><strong>Industry</strong>Premium F&B / Casual Dining</div>
+        <div class="detail-meta-item"><strong>Branches</strong>New Cairo (2) + Sheikh Zayed (1)</div>
+        <div class="detail-meta-item"><strong>Founded</strong>2021</div>
+      </div>
+    </div>
+    <div class="detail-sections">
+      <div class="detail-section">
+        <div class="detail-section-title">Brand Overview</div>
+        <p>Maine is a premium New England-style burger, seafood roll, and shake restaurant. Their operating philosophy centers on a modern, premium dining experience blending classic Americana with coastal flavors. Pricing is premium value-based — intentionally positioned at the high end of casual dining with no discounts or bundles. Revenue streams include dine-in, takeaway, delivery (Talabat, El Menus), and catering.</p>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">Digital Presence Audit</div>
+        <ul>
+          <li><strong>Instagram:</strong> 65K followers — active every 2–6 days, same content cross-posted to Facebook</li>
+          <li><strong>Facebook:</strong> 11K followers</li>
+          <li><strong>TikTok:</strong> 6K followers — last post over a month ago, effectively inactive</li>
+          <li><strong>Engagement:</strong> 4–6% estimated rate — above average for a local premium brand, driven by strong Reels and community hype</li>
+          <li><strong>Content mix:</strong> 35% product photography, 28% reels/video, 16% seasonal/promo, 9% lifestyle/ambience, 12% UGC/collabs</li>
+        </ul>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">Competitor Landscape</div>
+        <ul>
+          <li><strong>JJ's</strong> — Closest direct competitor. Premium smash burgers, same geographic overlap (Zayed + New Cairo), comparable pricing</li>
+          <li><strong>3 Diner</strong> — Located in The Drive Waterway, New Cairo — same complex as Maine</li>
+          <li><strong>Just Smash</strong> — Higher geographic reach across 5 areas; more mass-market but competes hard on smash burgers</li>
+          <li><strong>Dash Burger</strong> — "The Real Smash" positioning; Zayed presence puts it directly in Maine's territory</li>
+        </ul>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">Campaign Concept — "أخبار كأس العالم" (Maine World Cup Chronicle)</div>
+        <div class="campaign-idea">
+          <div class="campaign-idea-title">Overview</div>
+          <div class="campaign-idea-desc">A limited-run branded newspaper series tied to the FIFA World Cup. Real football history, stats, and stories formatted as "The Daily Maine" newspaper. Hidden within the editorial content is a subtle Maine product fact — customers who find it unlock a discount. First 20 customers to present the newspaper each day get an exclusive higher-tier discount, rewarding early footfall.</div>
+        </div>
+        <div class="campaign-idea">
+          <div class="campaign-idea-title">Tournament-Long Engagement Mechanic</div>
+          <div class="campaign-idea-desc">Every winner is assigned to one of 12 groups mirroring the World Cup group stage. Each participant predicts the group winner. Correct predictions unlock an additional discount — creating a second engagement touchpoint weeks after initial interaction. A digital version of the challenge posts on social media to extend reach beyond in-store visitors.</div>
+        </div>
+        <div class="campaign-idea">
+          <div class="campaign-idea-title">Objectives</div>
+          <div class="campaign-idea-desc">Awareness: Position Maine within the cultural moment of the World Cup through a tangible, shareable print format. Interaction: Drive active customer participation through sustained discovery challenges across the full tournament.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-detail-pablo" class="page">
+    <button class="back-btn" onclick="goBack()">← Back to Projects</button>
+    <div class="proj-detail-header">
+      <div class="detail-brand-bar" style="background:linear-gradient(90deg,#0a0a0a,#555)"></div>
+      <h1 class="detail-title">Pablo & Abdo</h1>
+      <p class="detail-subtitle">Brand Strategy, Gap Analysis & Campaign Development</p>
+      <div class="detail-meta">
+        <div class="detail-meta-item"><strong>Type</strong>Brand Audit + 3 Campaign Concepts</div>
+        <div class="detail-meta-item"><strong>Industry</strong>Fast-Casual F&B</div>
+        <div class="detail-meta-item"><strong>Concept</strong>American-Egyptian Street Food Fusion</div>
+        <div class="detail-meta-item"><strong>Founded</strong>2023, Heliopolis</div>
+      </div>
+    </div>
+    <div class="detail-sections">
+      <div class="detail-section">
+        <div class="detail-section-title">Brand Overview</div>
+        <p>Pablo & Abdo is a fast-casual multi-cuisine restaurant fusing American pop-culture aesthetics with Egyptian street food. Founded 2023 in Heliopolis, now with branches in Zayed and Madinaty. The brand's unique visual identity draws from GTA game aesthetics — a positioning that has successfully created a niche the brand almost entirely owns in the Egyptian market. Target: 15–35 year olds, experience-driven consumers, families, and young adults.</p>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">Digital Presence Audit</div>
+        <ul>
+          <li><strong>Instagram:</strong> 127K followers — strong organic growth, reels exceeding 200K views</li>
+          <li><strong>TikTok:</strong> 70K followers — viral content performs differently from Instagram, underexploited gap</li>
+          <li><strong>Facebook:</strong> 55K followers</li>
+          <li><strong>Pricing:</strong> Psychological pricing — all items end in 99, 129, or 155 EGP</li>
+          <li><strong>Meta Ads:</strong> Only one running ad (branch awareness in Zayed) — significant underinvestment</li>
+        </ul>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">Gap Analysis</div>
+        <ul>
+          <li>Multi-cuisine scope risks inconsistent quality perception — consumers may remember the vibe but not the food</li>
+          <li>Website domain registered but no content — creates confusion for consumers finding it</li>
+          <li>TikTok viral content pattern differs from Instagram — not being leveraged separately</li>
+          <li>No brand origin story told publicly — missed emotional connection opportunity</li>
+          <li>Low paid media spend relative to brand awareness potential</li>
+        </ul>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">Campaign Concept 1 — The Origin Story Film</div>
+        <div class="campaign-idea">
+          <div class="campaign-idea-title">Concept</div>
+          <div class="campaign-idea-desc">A cinematic short: Two parallel worlds — a clean modern GTA city where Pablo walks, and a chaotic Egyptian GTA street where Abdo rides a Chinese motorcycle. A reality glitch merges both worlds. Pablo and Abdo find themselves in the same space for the first time. Together, they discover the restaurant as if it was always meant to exist. The story of how two different worlds collided to create something entirely new.</div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">Campaign Concept 2 — Experiential UGC Activations</div>
+        <div class="campaign-idea">
+          <div class="campaign-idea-title">GTA Mirror Installation</div>
+          <div class="campaign-idea-desc">A specially designed in-store mirror themed around GTA aesthetics — customers take photos, generating UGC and social media exposure organically.</div>
+        </div>
+        <div class="campaign-idea">
+          <div class="campaign-idea-title">Character Face Box Packaging</div>
+          <div class="campaign-idea-desc">Burger boxes redesigned with face-hole cutouts matching ongoing trends or Pablo & Abdo characters. Customers photograph themselves, amplifying UGC and word-of-mouth reach.</div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">Campaign Concept 3 — Aggressive Paid Media Push</div>
+        <div class="campaign-idea">
+          <div class="campaign-idea-title">Rationale</div>
+          <div class="campaign-idea-desc">Creativity alone doesn't maximize market presence. A consistent, high-volume social media advertising strategy — weekly campaign rotation — would significantly increase brand visibility, recall, and consideration when consumers choose a dining destination. Not every campaign needs a viral hook; consistent presence builds mental availability over time.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-detail-ai" class="page">
+    <button class="back-btn" onclick="goBack()">← Back to Projects</button>
+    <div class="proj-detail-header">
+      <div class="detail-brand-bar" style="background:linear-gradient(90deg,#1a3a6e,#2d5fb5)"></div>
+      <h1 class="detail-title">Impact of AI on Smart Business Solutions</h1>
+      <p class="detail-subtitle">Academic Research Project — MSA University / University of Greenwich</p>
+      <div class="detail-meta">
+        <div class="detail-meta-item"><strong>Type</strong>Academic Research</div>
+        <div class="detail-meta-item"><strong>Output</strong>Analytical Report</div>
+        <div class="detail-meta-item"><strong>Focus</strong>AI adoption in brand operations</div>
+      </div>
+    </div>
+    <div class="detail-sections">
+      <div class="detail-section">
+        <div class="detail-section-title">Research Scope</div>
+        <p>Competitive and market intelligence research across AI-driven business tools, evaluating adoption trends and strategic impact on brand operations. Assessed how businesses are integrating AI tools into marketing, operations, and customer experience workflows.</p>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">Methodology</div>
+        <ul>
+          <li>Competitive benchmarking across AI-driven business tool providers</li>
+          <li>Market trend analysis on AI adoption rates across industry sectors</li>
+          <li>Strategic impact assessment on brand operations and decision-making</li>
+        </ul>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">Output</div>
+        <p>Structured analytical report with practical implementation recommendations. Demonstrated output-oriented, research-driven project ownership — translating market intelligence into actionable strategic guidance.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let prevPage = 'home';
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const btn = [...document.querySelectorAll('.nav-btn')].find(b => b.textContent.toLowerCase().includes(id.toLowerCase()));
+  if(btn) btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function showDetail(id) {
+  const activePage = document.querySelector('.page.active');
+  prevPage = activePage ? activePage.id.replace('page-','') : 'home';
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-detail-' + id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function goBack() {
+  showPage(prevPage === 'home' || prevPage.startsWith('detail') ? 'projects' : prevPage);
+}
+</script>
+</body>
+</html>
